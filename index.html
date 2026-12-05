@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXMAP — Explore. Navigate. Discover.</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">N</div>
+        <div><div class="brand">NEXMAP</div><div class="tagline">Explore. Navigate. Discover.</div></div>
+        <button id="sidebarToggle" class="icon-btn mobile-only" aria-label="Close menu">×</button>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search places, streets, cities..." autocomplete="off">
+        <button id="clearSearch" class="clear-btn" title="Clear">×</button>
+        <div id="searchResults" class="search-results hidden"></div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="quick-action active" data-panel="explore"><span>⌖</span> Explore</button>
+        <button class="quick-action" data-panel="directions"><span>➤</span> Directions</button>
+        <button class="quick-action" data-panel="saved"><span>☆</span> Saved</button>
+      </div>
+
+      <section id="explorePanel" class="panel">
+        <div class="section-heading">Explore the map</div>
+        <p class="muted">Search for a place or click anywhere on the map to inspect a location.</p>
+        <div id="selectedPlace" class="selected-card">
+          <div class="pin-bubble">⌖</div>
+          <div><strong>No location selected</strong><small>Choose a place on the map</small></div>
+        </div>
+        <button id="saveSelected" class="primary-btn" disabled>☆ Save this place</button>
+        <div class="section-heading spaced">Map layers</div>
+        <div class="layer-grid">
+          <button class="layer-choice selected" data-layer="streets"><span class="layer-preview streets-preview"></span><b>Streets</b></button>
+          <button class="layer-choice" data-layer="satellite"><span class="layer-preview satellite-preview"></span><b>Satellite</b></button>
+        </div>
+        <div class="toggle-row"><div><b>3D buildings</b><small>Show building shapes in 3D</small></div><label class="switch"><input type="checkbox" id="buildingsToggle"><span></span></label></div>
+        <div class="toggle-row"><div><b>Traffic layer</b><small>Requires a traffic provider key</small></div><label class="switch"><input type="checkbox" id="trafficToggle"><span></span></label></div>
+        <div id="trafficNotice" class="notice hidden">Add a TomTom traffic key in <code>app.js</code> to enable live traffic.</div>
+      </section>
+
+      <section id="directionsPanel" class="panel hidden">
+        <div class="section-heading">Plan your route</div>
+        <div class="route-inputs">
+          <div class="route-dot start"></div>
+          <input id="fromInput" placeholder="Starting point (e.g. India Gate)">
+          <button id="useMyLocation" class="mini-btn" title="Use my location">◎</button>
+        </div>
+        <div class="route-connector"></div>
+        <div class="route-inputs">
+          <div class="route-dot end"></div>
+          <input id="toInput" placeholder="Destination (e.g. Red Fort)">
+        </div>
+        <button id="routeBtn" class="primary-btn">Find route</button>
+        <div id="routeSummary" class="route-summary hidden"></div>
+        <div id="routeSteps" class="route-steps"></div>
+        <p class="fine-print">Demo routing uses the public OSRM demo server. It is not a guaranteed live navigation service.</p>
+      </section>
+
+      <section id="savedPanel" class="panel hidden">
+        <div class="section-heading">Your saved places</div>
+        <p class="muted">Saved in this browser on this device.</p>
+        <div id="savedList" class="saved-list"><div class="empty-state">No saved places yet.</div></div>
+      </section>
+
+      <div class="sidebar-footer">
+        <div class="status-dot"></div><span>Map services connected where available</span>
+        <div class="attribution">© OpenStreetMap contributors · MapLibre</div>
+      </div>
+    </aside>
+
+    <main class="map-area">
+      <div id="map"></div>
+      <button id="mobileMenu" class="floating-btn mobile-menu" aria-label="Open menu">☰</button>
+      <div class="map-top-label"><span class="live-dot"></span> NEXMAP <small>PREVIEW</small></div>
+      <div class="map-controls">
+        <button id="locateBtn" class="map-control" title="My location">◎</button>
+        <button id="zoomIn" class="map-control" title="Zoom in">＋</button>
+        <button id="zoomOut" class="map-control" title="Zoom out">−</button>
+        <button id="resetNorth" class="map-control" title="Reset bearing">↑</button>
+        <button id="pitchBtn" class="map-control" title="Toggle 3D view">3D</button>
+      </div>
+      <div class="map-bottom-left">
+        <button id="streetViewBtn" class="street-view-btn">▣ <span>Street imagery</span></button>
+        <div id="streetNotice" class="notice hidden">Street-level photos open through Mapillary. Coverage varies by location.</div>
+      </div>
+      <div class="map-attribution">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors · Imagery © Esri (when selected)</div>
+      <div id="toast" class="toast hidden"></div>
+    </main>
+  </div>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
